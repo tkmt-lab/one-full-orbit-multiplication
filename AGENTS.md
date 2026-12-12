@@ -1,0 +1,1 @@
+Read README.md, claims.json and VERIFICATION-RECORD.md. Keep the split condition, the use of the same form on both inputs, the projective orbit constraint and the point cost explicit. Run the README checks. Document any changes to mathematical claims and keep generated witnesses reproducible.

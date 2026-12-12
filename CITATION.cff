@@ -1,0 +1,33 @@
+{
+  "cff-version": "1.2.0",
+  "type": "software",
+  "message": "Cite the article and exact supporting-code version.",
+  "title": "Finite field multiplication with one full Frobenius orbit",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "family-names": "Takimoto",
+      "given-names": "Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "license": "Apache-2.0",
+  "preferred-citation": {
+    "type": "article",
+    "title": "Finite field multiplication with one full Frobenius orbit",
+    "authors": [
+      {
+        "family-names": "Takimoto",
+        "given-names": "Tatsuhiko"
+      }
+    ],
+    "version": "1.0.0",
+    "license": "CC-BY-4.0",
+    "date-released": "2026-12-14",
+    "year": 2026,
+    "month": 12,
+    "url": "https://github.com/tkmt-lab/one-full-orbit-multiplication"
+  },
+  "date-released": "2026-12-14",
+  "repository-code": "https://github.com/tkmt-lab/one-full-orbit-multiplication"
+}

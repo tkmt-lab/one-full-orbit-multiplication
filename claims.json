@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "scope": "K = F_q for a prime power q. L = F_(q^n), n at least 2 and n divides q-1. Each selected projective K-linear form f on L gives one product f(x) f(y). The set of forms is stable under precomposition with q-Frobenius. Exactly one orbit has length n. Each shorter orbit contributes its actual number of points to the cost. Each output weight is a freely chosen element of L and may be zero.",
+  "main_theorem": "degree",
+  "claims": [
+    {
+      "id": "degree",
+      "statement": "An admissible set that recovers multiplication for all inputs exists exactly for n in {2,3,6}.",
+      "proof": "paper.tex, Theorem 1 and the proof in Section 3",
+      "reproduce": "python3 -B reproduce.py degree",
+      "check_scope": "Constructive witnesses for (q,n) = (3,2), (4,3), (7,6). Exhaustive normalized nonzero-coordinate tests for (5,4) and (11,5). The general proof uses a period argument."
+    },
+    {
+      "id": "sextic",
+      "statement": "For n = 6 the minimum cost is 14 when q = 7 and 13 when q > 7.",
+      "proof": "paper.tex, Theorem 2 and the proof in Section 4",
+      "reproduce": "python3 -B reproduce.py sextic",
+      "check_scope": "All 12 triples in the obstruction over F_7 and complete coefficient checks on explicit supports over F_7, F_13 and F_25. The lower bound and the construction for arbitrary q > 7 are proved in the paper."
+    },
+    {
+      "id": "cubic",
+      "statement": "For F_7[u]/(u^3-3), 18 of the 144 admissible sets recover multiplication. Removing a specified fixed point destroys feasibility in 42 of 216 labelled deletions, 14 per axis.",
+      "proof": "paper.tex, Section 5",
+      "reproduce": "python3 -B reproduce.py cubic",
+      "check_scope": "Enumerate all projective points, orbits, supports and deletions in this model. Check decoder weights or a separating linear functional for each support, and an incompatible pair of products for each loss."
+    }
+  ],
+  "not_claimed": [
+    "Classification when n does not divide q-1.",
+    "Optimal unrestricted bilinear or symmetric rank.",
+    "An optimal count for equivariant blocks, arbitrary asymmetric input pairs or trisymmetric decompositions.",
+    "A formal verification of the general theorems, priority over all prior work or external peer review."
+  ]
+}

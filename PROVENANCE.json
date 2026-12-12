@@ -1,0 +1,16 @@
+{
+  "title": "Finite field multiplication with one full Frobenius orbit",
+  "version": "1.0.0",
+  "article_and_claims": {
+    "claims.json": "941bc2a601cbcb75448a001b98a6de1a024b3d3781cbfed99c5884d985b5d7d4",
+    "paper.tex": "9b024ffbef0e291f34add3ee2817206a95f6ef6288e7b567e3510cd23a9d2386",
+    "paper.pdf": "8c39403bf9d6149882140aefd22e221a2cdc7241262f587f17d3a58bf784649b"
+  },
+  "witnesses": {
+    "cubic.json": "81fa510b71e3c533ff429cf7857ef0cb449bc9db0985d51a706a5161d550bc30",
+    "degree.json": "633c36e723a769c41ae177c4ca30e1c4fcae723084f2ca6ac658bf4ebb60387a",
+    "sextic.json": "8e1af2dce8838d36c64867abb53e5ab3e1a925f3a99c71c027db4540d5066b51"
+  },
+  "build": "Tectonic 0.17.0 (XeTeX), Latin Modern and Computer Modern, A4",
+  "reproduction": "Run python3 -B check_packet.py for the distribution hashes, finite outputs and replay. A PDF rebuild can have a different hash."
+}

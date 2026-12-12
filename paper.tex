@@ -1,0 +1,640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=27mm]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{18,67,101}
+\usepackage[colorlinks=true,allcolors=ink]{hyperref}
+\hypersetup{pdftitle={Finite field multiplication with one full Frobenius orbit},
+            pdfauthor={Tatsuhiko Takimoto}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Kx}{K^\times}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 3pt minus 3pt}
+\raggedbottom
+\title{Finite field multiplication with one full\\Frobenius orbit}
+\author{Tatsuhiko Takimoto\\[2pt]\small Independent researcher}
+\date{\small Version 1.0.0}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+To multiply two elements of $\F_{q^n}$, we measure products $f(x)f(y)$
+of values of the same $\F_q$-linear form. We require the projective
+forms to be closed under Frobenius and to contain exactly one orbit
+of length $n$. Any number of shorter orbits may be used. For $n\ge2$
+dividing $q-1$, a linear decoder exists for some such set precisely
+when $n=2,3$ or $6$. In degree six the minimum number of points is
+$14$ for $q=7$ and $13$ for every larger admissible $q$.
+The proof isolates pairs of basis vectors on which every shorter orbit
+vanishes. Comparing their products forces a period dividing six.
+In the extremal sextic case the remaining conditions reduce to two
+square tests. We also give a cubic example in which deleting a single
+fixed point makes two distinct products indistinguishable.
+\end{abstract}
+
+\section{The question and the results}
+
+Let $K=\F_q$ for a prime power $q$, let $L=\F_{q^n}$ with $n\ge2$,
+and write $\sigma(x)=x^q$. A nonzero $K$-linear form $f$ on $L$
+gives one base-field product
+\[
+ B_f(x,y)=f(x)f(y).
+\]
+Rescaling $f$ by $c\in\Kx$ multiplies $B_f$ by $c^2$.
+We can absorb this factor into an output weight, so we specify a
+measurement by a point $[f]$ of $\pr(L^\vee)(K)$.
+
+A \emph{support} $S$ is a set of distinct such points. It is
+\emph{feasible} if, on choosing representatives $f_s$, we have
+\begin{equation}\label{eq:product}
+ xy=\sum_{s\in S} w_s B_{f_s}(x,y) \qquad (x,y\in L)
+\end{equation}
+for one choice of weights $w_s\in L$ independent of the inputs.
+Weights are free and may be zero. A support is \emph{admissible} if
+$[f]\mapsto[f\circ\sigma]$ permutes it and exactly one of its orbits
+has length $n$. We call that orbit \emph{full}. All other orbits have
+lengths properly dividing $n$. The cost is $|S|$, including every point
+of each shorter orbit, even if its weight vanishes.
+
+We work throughout in the split case $n\mid(q-1)$. Here Frobenius
+has an eigenbasis over $K$. The problem is to determine how much
+of the multiplication table can be recovered using only one full
+orbit in the dual projective space.
+
+\begin{theorem}\label{thm:degree}
+Suppose $n\ge2$ and $n\mid(q-1)$. A feasible admissible support exists
+if and only if $n\in\{2,3,6\}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:six}
+If $6\mid(q-1)$, the minimum cost of a feasible admissible support
+for $\F_{q^6}/\F_q$ is $14$ when $q=7$ and $13$ when $q>7$.
+\end{theorem}
+
+The restriction to the same form on both inputs is essential to the
+question. For instance, if $e_i$ is a Frobenius eigenbasis with dual
+coordinates $X_i$, then the expansion
+$xy=\sum_{i,j} X_i(x)X_j(y)e_i e_j$ uses only projectively fixed
+coordinates on each side. It allows different forms on the two inputs.
+
+\subsection*{Related work and the choice of cost}
+
+Unrestricted bilinear multiplication in degree $n$ requires at least
+$2n-1$ base-field products. Ordinary and symmetric multiplication
+both attain this bound for $q\ge 2n-2$
+\cite[Theorem 2.2 and \S9.1]{ballet}.
+Thus in the sextic case with $q>7$ considered here, the unrestricted
+symmetric cost is $11$. Requiring a specific orbit pattern changes the
+optimization problem. The fixed-support criterion is classical.
+Randriambololona \cite[\S\S6.1 and 7.1]{qh} gives both a geometric
+criterion for multiplication reductions and the equivalent span
+condition for symmetric multiplication algorithms. We use the latter
+in coordinates in Section~\ref{sec:test}. Cotardo and Zullo
+\cite[Proposition 3.1 and Theorem 3.2]{cz} give a span criterion and
+adjoin Frobenius conjugates of linear equations to test symmetric
+rank. Conjugating the equations does not require the projective input
+points themselves to be closed under Frobenius.
+
+Randriambololona and Rousseau \cite[\S\S2--3]{rr} study Galois
+invariance of multiplication formulae and search for trisymmetric
+decompositions. Under the trace pairing, trisymmetry asks that the
+output weight be proportional to the element representing the input
+form. We allow arbitrary weights. There is a direct precedent for
+degree two. In their Proposition~1 the elements $1,1+\alpha,1-\alpha$
+represent the input forms, with $\alpha^2$ a nonsquare in $K$.
+Since $\alpha^q=-\alpha$, the projective support consists of a fixed
+point and one pair. Our classification includes this known example.
+
+Couveignes and Ezome \cite[\S\S4--5 and \S8, Eq.~(3)]{ce} study equivariant
+complexity. A symmetric equivariant block contains $n$ cyclically
+permuted coordinates. The nonzero forms in such a block run through
+one projective orbit, with repetitions if that orbit is short.
+Conversely, in our setting one can average \eqref{eq:product} over
+the $n$ conjugations since $n$ is invertible in $K$. In detail, apply
+\eqref{eq:product} to $\sigma^k x,\sigma^k y$, apply $\sigma^{-k}$
+to its value and average over $k$. Fix one orbit with representative
+$f$ and write $f_s=c_s f\circ\sigma^{j_s}$ on it. The averaged
+contribution from this orbit is
+\[
+ \sum_{r=0}^{n-1}\sigma^{-r}(w) B_{f\circ\sigma^r}(x,y),
+ \qquad
+ w=\frac1n\sum_{s\ \mathrm{in\ the\ orbit}} c_s^2\,\sigma^{j_s}(w_s).
+\]
+This is one equivariant block. Hence counting blocks corresponds to
+counting orbits when the pattern is free. Here we prescribe the number
+of full orbits and charge a short orbit of length $h$ exactly $h$
+products. Theorems~\ref{thm:degree} and~\ref{thm:six} concern that
+particular constraint. We make no assertion for $n\nmid(q-1)$.
+
+\section{A prescribed support}\label{sec:test}
+
+Order a basis $(e_0,\ldots,e_{n-1})$ of $L$ and the points of $S$.
+For $0\le i,j,r<n$ put
+\[
+ M_{ni+j,s}=f_s(e_i) f_s(e_j),\qquad
+ T_{ni+j,r}=[e_r](e_i e_j),\qquad
+ W_{s,r}=[e_r]w_s,
+\]
+where $[e_r]$ extracts a coordinate. Evaluating \eqref{eq:product}
+on all ordered basis pairs gives $MW=T$. Bilinearity makes these
+equations sufficient for all inputs. In particular,
+\begin{equation}\label{eq:separator}
+ S\ \text{is feasible}\quad\Longleftrightarrow\quad
+ \bigl(v^\tr M=0\ \Longrightarrow\ v^\tr T=0\bigr)
+ \quad\text{for every }v\in K^{n^2}.
+\end{equation}
+Indeed, if all columns of $T$ lie in the image of $M$, their preimages
+give the columns of a common $W$. Otherwise extend a basis of the image
+by an offending column and then to a basis of $K^{n^2}$. The functional
+equal to one on that column and zero on the other basis elements
+violates the implication.
+
+This is the span condition of \cite[\S7.1]{qh}, with the symmetric
+bilinear forms listed on all ordered basis pairs.
+A solution $W$ and a separating vector $v$ are thus directly checkable
+certificates for the two outcomes. Rescaling a form rescales a column
+of $M$ by a nonzero square and leaves the left kernel unchanged.
+A solution extends by zero weights when points are added. A separator
+remains valid when points are removed. In Section~\ref{sec:cubic} we
+use both observations to examine the effect of deleting a fixed point.
+
+\section{Which degrees admit one full orbit?}\label{sec:period}
+
+\subsection{Coordinates and orbit lengths}
+
+Choose a generator $d$ of $\Kx$ and a root $u$ of $U^n-d$ in an
+algebraic closure. Set $\zeta=d^{(q-1)/n}$. Its order is $n$, and
+$u^q=\zeta u$. Therefore $\sigma^k u=\zeta^k u$ first returns to
+$u$ at $k=n$. It follows that $K(u)=L$, with basis $e_i=u^i$,
+$0\le i<n$. Write $X_i$ for the dual coordinates. For any two basis
+vectors the product is
+\begin{equation}\label{eq:carry}
+ e_i e_j=d^b e_s,\qquad i+j=bn+s,\qquad 0\le s<n.
+\end{equation}
+
+For $f=\sum_i a_i X_i$ let $I=\{i:a_i\ne0\}$ and choose $i_0\in I$.
+The $i$th coordinate of $f\circ\sigma^k$ is $a_i\zeta^{ki}$.
+Its projective point returns to $[f]$ precisely when
+$n\mid k(i-i_0)$ for every $i\in I$. Thus its orbit length is
+\begin{equation}\label{eq:length}
+ \frac{n}{\gcd(n,\{i-i_0:i\in I\})}.
+\end{equation}
+In particular, the indices supporting a short-orbit form all coincide
+modulo some divisor of $n$ greater than one.
+
+\subsection{Completing a full orbit}
+
+For $0\le s<n$ define
+\[
+ U_s=\{(i,j):0\le i,j<n,\ \gcd(i-j,n)=1,\ i+j\equiv s\pmod n\}.
+\]
+All short-orbit measurements vanish on $(e_i,e_j)$ for
+$(i,j)\in U_s$, by \eqref{eq:length}. These pairs determine whether a
+full orbit can be completed.
+
+\begin{lemma}\label{lem:completion}
+Fix a full orbit with representative $f=\sum_i a_i X_i$.
+It can be completed to a feasible support using only short orbits
+if and only if every $a_i$ is nonzero and, for each nonempty $U_s$,
+there is a $C_s\in\Kx$ such that
+\begin{equation}\label{eq:criterion}
+ d^{-\lfloor(i+j)/n\rfloor}a_i a_j=C_s
+ \qquad ((i,j)\in U_s).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take the representatives $f\circ\sigma^k$, with weights $w_k$
+for $0\le k<n$. Write $W_s=\sum_{k=0}^{n-1}\zeta^{ks} w_k\in L$ for
+their Fourier amplitudes. By \eqref{eq:carry}, on each pair in $U_s$
+we must have
+\[
+ a_i a_j W_s=d^{\lfloor(i+j)/n\rfloor}e_s.
+\]
+All coordinates are nonzero since consecutive indices cover them.
+For a common $s$ the same nonzero $W_s$ occurs throughout, giving
+\eqref{eq:criterion}.
+
+Conversely, put $V_s=C_s^{-1}e_s$ for a nonempty $U_s$ and $V_s=0$
+otherwise. Set
+\[
+ w_k=\frac1n\sum_{s=0}^{n-1}\zeta^{-ks}V_s .
+\]
+Orthogonality of the powers of $\zeta$ gives $W_s=V_s$. The remaining
+entries $R_{ij}=e_i e_j-a_i a_j V_{(i+j)\bmod n}$ are symmetric and
+vanish whenever $i-j$ is a unit modulo $n$. We realize the remaining
+bilinear map as
+\[
+ \sum_{i=0}^{n-1}R_{ii} B_{X_i}
+ +\sum_{\substack{0\le i<j<n\\ \gcd(j-i,n)>1}}
+ R_{ij}\bigl(B_{X_i+X_j}-B_{X_i}-B_{X_j}\bigr).
+\]
+The parenthesis has value one exactly at the two ordered basis pairs
+with indices $i,j$ in either order, and zero at the others.
+This also works in characteristic two. Each $[X_i]$ is fixed, and
+$[X_i+X_j]$ in the second sum has orbit length $n/\gcd(j-i,n)<n$.
+Include all points in the indicated orbits, combine weights at repeated
+points and give unused conjugates weight zero.
+\end{proof}
+
+The freedom to choose the short orbits matters. If some short orbits
+are forbidden, the residual map must be tested using only the available
+columns in Section~\ref{sec:test}.
+
+\subsection{A period forced by equal sums}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree}]
+Suppose a feasible admissible support exists. Extend the
+coordinates of its full-orbit representative by
+$A_{tn+i}=f(u^{tn+i})=d^t a_i$ for $t\ge0$ and $0\le i<n$.
+For nonnegative $I,J$ with $\gcd(I-J,n)=1$, equation
+\eqref{eq:criterion} becomes
+\[
+ A_I A_J=d^{\lfloor(I+J)/n\rfloor} C_{(I+J)\bmod n}.
+\]
+Thus pairs with the same integer sum give equal products whenever
+both differences are units. Define $r_i=A_{i+1}/A_i$.
+Since $A_{i+n}=d A_i$, the sequence $r$ is $n$-periodic.
+
+Take $0\le h<n$ such that $h-1$ and $h+1$ are both units modulo $n$.
+Compare $(i+1,i+h)$ and $(i,i+h+1)$. The sums are equal and the
+differences are units, so
+$A_{i+1}A_{i+h}=A_i A_{i+h+1}$. Division by $A_i A_{i+h}$
+shows that $h$ is a period of $r$.
+
+These shifts generate $g\Z/n\Z$ with $g=\gcd(n,6)$.
+Indeed, on each prime-power component $p^a\parallel n$ the condition
+is $h\not\equiv\pm1\pmod p$. For $p=2,3$ this allows exactly the
+multiples of $p$. For $p\ge5$ it allows $2$, an additive generator
+modulo $p^a$. The shift zero is always allowed, so the Chinese
+remainder theorem realizes each allowed component with all other
+components zero. This proves the assertion about the subgroup.
+The periods form a subgroup, so $g$ is a period. Multiplying around
+one circuit now gives
+\[
+ d=\frac{A_n}{A_0}=\prod_{i=0}^{n-1}r_i
+ =\left(\prod_{i=0}^{g-1}r_i\right)^{n/g}.
+\]
+Writing the product in parentheses as $d^v$ yields
+$(n/g)v\equiv1\pmod{q-1}$. Since $n/g$ divides $q-1$, we get $n/g=1$.
+Hence $n\mid6$.
+
+For $n=2,3$ take all $a_i=1$. Each nonempty $U_s$ has just one
+unordered pair. For $n=6$ take $a=(1,1,1,1,d,1)$.
+The only differences to consider are $\pm1$ modulo six. The unordered
+pairs for sums $1,3,5$ modulo six are respectively
+\[
+ \{(0,1),(3,4)\},\qquad
+ \{(1,2),(4,5)\},\qquad
+ \{(2,3),(0,5)\}.
+\]
+In the first two groups only the second product has a factor $d$ and
+only the second sum has a carry. In the third group both products are
+one and neither sum has a carry. Thus all three constants are one.
+Each example has a full orbit by \eqref{eq:length}.
+The lemma completes it.
+\end{proof}
+
+\section{The sextic minimum}\label{sec:sextic}
+
+We prove Theorem~\ref{thm:six} in four steps. Here $n=6$ and the
+characteristic is neither two nor three. We keep the basis, $\zeta$
+and $W_s$ from Section~\ref{sec:period}.
+
+\subsection{A lower bound of thirteen}
+
+By \eqref{eq:length}, a form in an orbit of length two is supported on
+a pair of opposite indices $\{i,i+3\}$. One in an orbit of length three
+uses at least two indices of the same parity and no others. A fixed
+point has a single index.
+
+Normalize the full-orbit representative to $a_0=1$. All entries are
+nonzero. From the three pairs of equalities in \eqref{eq:criterion},
+\[
+ a_1=a_3a_4/d,\qquad a_1a_2=a_4a_5/d,\qquad a_2a_3=a_5 .
+\]
+Consequently for $y,z,t\in\Kx$ we have
+\begin{equation}\label{eq:yzt}
+ \begin{aligned}
+ a&=(1,y,z,t,dy/t,tz),\\
+ (W_1,W_3,W_5)&=(e_1/y,e_3/(yz),e_5/(tz)).
+ \end{aligned}
+\end{equation}
+On the opposite pairs $(0,3),(1,4),(2,5)$ the ratios of the full
+orbit's contributions to the target products are, respectively,
+\[
+ \frac{t}{yz},\qquad \frac{dy^2}{t^2z},\qquad \frac{tz^2}{dy}.
+\]
+Their product is one. If any two are one then all three are, forcing
+$t=yz$ and $d=z^3$. This contradicts the choice of $d$ as a generator.
+At least two opposite pairs need correction. Each requires its own
+orbit of length two.
+
+The products on $(1,5)$ and $(2,4)$ both equal $d e_0$. The
+full-orbit contributions are $tyzW_0$ and $(d/t)yzW_0$. If both
+were correct then $t^2=d$, also impossible. Only an orbit of length
+three can correct a pair of distinct indices of the same parity.
+The cost is therefore at least $6+2+2+3=13$.
+
+\subsection{Equality reduces to two square tests}
+
+At cost thirteen exactly one opposite pair has the correct product
+from the full orbit alone. There is precisely one orbit of length
+three. To put these in convenient positions, replace every form
+$f(x)$ by $f(u^m x)$ and every weight $w$ by $u^{-2m}w$.
+This preserves \eqref{eq:product} and shifts support indices by $-m$
+modulo six. It commutes projectively with Frobenius because
+$\sigma(u^m)=\zeta^m u^m$. It preserves which pairs are already
+correct, up to the same shift, since every $u^m e_i$ is a nonzero
+scalar multiple of $e_{i+m\bmod 6}$. We can prescribe $m$ modulo
+three and modulo two independently. Thus take the correct opposite
+pair to be $(0,3)$ and the length-three orbit to have odd indices.
+
+Now $t=yz$ in \eqref{eq:yzt}, so $a=(1,y,z,yz,d/z,yz^2)$.
+No short orbit contributes on $(2,4),(0,2),(0,4)$. These pairs
+determine the even amplitudes. Together with the odd ones they give
+\[
+ W_s=\lambda_s e_s,\qquad
+ (\lambda_0,\ldots,\lambda_5)=
+ \left(1,\frac1y,\frac1z,\frac1{yz},\frac z d,\frac1{yz^2}\right).
+\]
+Put $A=z^3/d$ and $B=(yz)^2/d$. Both differ from one because $d$
+is neither a cube nor a square. On the odd pairs $(1,5),(3,5),(1,3)$
+the residuals after subtracting the full orbit are
+\[
+ d(1-B)e_0,\qquad d(1-B)e_2,\qquad (1-B)e_4 .
+\]
+All are nonzero. Hence a representative $v$ of the length-three
+orbit uses all three odd coordinates. The residual on $(3,3)$
+is the same as that on $(1,5)$. These two entries depend on the same
+nonzero amplitude of the length-three orbit, and neither sees the
+length-two orbits. It follows that $v_3^2=v_1v_5$. Normalize to
+$v=X_1+hX_3+h^2X_5$ with $h\in\Kx$. For weights $w'_k$ of
+$v\circ\sigma^k$, $0\le k<3$, the three odd pairs require
+\[
+ \sum_{k=0}^2\zeta^{ks}w'_k=\mu_s e_s\quad(s=0,2,4),\qquad
+ (\mu_0,\mu_2,\mu_4)=
+ \left(\frac{d(1-B)}{h^2},\frac{d(1-B)}{h^3},\frac{1-B}{h}\right).
+\]
+
+Let $C=h^3/d$. Write the remaining residual at $(i,i)$ after these
+two orbits as $R_i e_{2i\bmod 6}$. Substitution gives
+\begin{equation}\label{eq:residuals}
+ \begin{aligned}
+ R_0&=R_3=0,\\
+ R_1&=1-B/A-(1-B)/C, & R_4&=d(1-1/A),\\
+ R_2&=1-A,            & R_5&=d\bigl(1-AB-(1-B)C\bigr).
+ \end{aligned}
+\end{equation}
+For example, the two contributions to the coefficient at $(1,1)$
+are $y^2/z=B/A$ and $d(1-B)/h^3=(1-B)/C$. The only off-diagonal
+residuals up to symmetry are $M_{14} e_5$ and $M_{25} e_1$ at
+$(1,4)$ and $(2,5)$, where
+\[
+ M_{14}=1-d/z^3,\qquad M_{25}=d-z^3.
+\]
+The two forms $X_i\pm b X_{i+3}$ of a length-two orbit contribute
+to the second diagonal entry exactly $b^2$ times their contribution
+to the first. Since $R_4$ and $R_2$ are nonzero, equality requires
+\begin{equation}\label{eq:square}
+ R_1\ne0,\qquad R_4/R_1=\beta^2,\qquad R_5/R_2=\gamma^2
+ \qquad(\beta,\gamma\in\Kx).
+\end{equation}
+
+These conditions suffice. Given $y,z,h,\beta,\gamma$ as above,
+use the following weights, with $f=\sum_i a_i X_i$.
+\begin{equation}\label{eq:weights}
+ \begin{array}{ll}
+ \text{Form} & \text{Weight}\\
+ \midrule
+ f\circ\sigma^k\ (0\le k<6)
+   &\displaystyle\frac16\sum_{s=0}^5\zeta^{-ks}\lambda_s e_s\\[5pt]
+ v\circ\sigma^k\ (0\le k<3)
+   &\displaystyle\frac13\sum_{s\in\{0,2,4\}}\zeta^{-ks}\mu_s e_s\\[5pt]
+ X_1\pm\beta X_4 & (R_1 e_2\pm M_{14}e_5/\beta)/2\\[2pt]
+ X_2\pm\gamma X_5 & (R_2 e_4\pm M_{25}e_1/\gamma)/2
+ \end{array}
+\end{equation}
+For the first two rows use orthogonality with roots $\zeta$ and
+$\zeta^2$, respectively. The third row has weight sum $R_1e_2$,
+weight difference times $\beta$ equal to $M_{14}e_5$, and sum times
+$\beta^2$ equal to $R_4e_2$. The fourth row works in the same way.
+This accounts for all $21$ unordered basis pairs with repetition,
+namely six adjacent, three opposite, six distinct of the same parity
+and six diagonal. Symmetry and bilinearity give the identity for
+all inputs.
+
+\subsection{The exceptional field}
+
+Over $\F_7$ take $d=3$. The nonzero cubes and squares give
+$A,C\in\{2,5\}$ and $B\in\{3,5,6\}$. The pairs
+$(R_4/R_1,R_5/R_2)$ from \eqref{eq:residuals} are shown below.
+A star indicates $R_1=0$.
+\[
+ \begin{array}{c@{\qquad}ccc}
+ \toprule
+ (A,C) & B=3 & B=5 & B=6\\
+ \midrule
+ (2,2) & (3,3) & (3,3) & (3,3)\\
+ (2,5) & (6,6) & (*,2) & (2,0)\\
+ (5,2) & (*,4) & (4,5) & (5,2)\\
+ (5,5) & (3,3) & (3,3) & (3,3)\\
+ \bottomrule
+ \end{array}
+\]
+No entry has both coordinates in $\{1,2,4\}$, the nonzero squares.
+Thus cost thirteen is impossible.
+
+To attain fourteen, use $y=z=1$, $h=3$, $\beta=2$, $\gamma=1$
+in \eqref{eq:weights}. The two ratios are $4$ and $5$. The only
+remaining error is at $(5,5)$, where the missing term is
+$(R_5-\gamma^2 R_2)e_4=5e_4$. Add the fixed point $[X_5]$ with
+weight $5e_4$.
+
+\subsection{A construction over every larger split field}
+
+Suppose $q>7$. Take a nonsquare $h\in\Kx$ and put $T=h^3-1\ne0$.
+We seek a nonsquare $D$ which is also a noncube and for which $D-T$
+is a nonzero square. Write $\chi$ for the quadratic character extended
+by $\chi(0)=0$. The number of nonzero squares $x$ with $x+T$ nonsquare is
+\[
+ N=\frac{q-1+\chi(T)-\chi(-T)}4\ \ge\ \frac{q-3}4.
+\]
+Indeed, $\sum_x\chi(x)\chi(x+T)=-1$ by the bijection $x\mapsto x/(x+T)$
+from the elements other than $-T$ to those other than $1$.
+Consequently the sum of $(1+\chi(x))(1-\chi(x+T))$ over $K$ is $q+1$.
+Remove the terms $1-\chi(T)$ at zero and $1+\chi(-T)$ at $-T$ to
+obtain $4N$. The nonsquare cubes are exactly the powers of a generator
+with exponent $3$ modulo six. There are $(q-1)/6$ of them. Since
+$(q-3)/4>(q-1)/6$ for $q>7$, some $D=x+T$ has all the properties
+we need.
+
+Write $D=c^6d^j$ with $c\in\Kx$ and $j=1$ or $5$.
+Then $u'=cu^j$ has sixth power $D$ and Frobenius eigenvalue $\zeta^j$
+of order six. Its powers again give a basis. Use that basis in the
+construction with $D$ in place of $d$ and $\zeta^j$ in place of $\zeta$.
+Setting $y=z=1$ gives $A=B=1/D$ and $C=h^3/D$. Hence
+\[
+ \begin{aligned}
+ R_1&=-(D-1)/h^3,& R_4&=D(1-D),\\
+ R_2&=(D-1)/D,   & R_5&=R_2(D+1-h^3).
+ \end{aligned}
+\]
+The two ratios are $Dh^3$ and $D-T$. The former is a product of
+two nonsquares, and the latter is a nonzero square by construction.
+Choosing square roots in \eqref{eq:weights} achieves cost thirteen.
+
+For instance, $(D,h,\beta,\gamma)=(6,2,3,5)$ works over $\F_{13}$.
+Over $\F_5[w]/(w^2-2)$ one may use $(2+w,2+w,1+4w,1+w)$.
+This proves Theorem~\ref{thm:six}. \hfill$\square$
+
+\section{A fixed point in a cubic example}\label{sec:cubic}
+
+Consider $K=\F_7$ and $u^3=3$. Here $3$ is a noncube and
+$\zeta=2$. The forms $(1,t,t^2)$ for $t=1,2,4$ constitute a full
+orbit. Include the fixed points $[X_2]$ and $[X_0]$. If
+$P(U)=\sum_{j=0}^4 b_j U^j$ is the product of the two input
+polynomials before reduction, the five measurements give $P(t)$,
+$b_4$ and $b_0$. Set $A_j=3^{-1}\sum_{t=1,2,4} t^{-j}P(t)$.
+This extracts the sum of coefficients with indices congruent to $j$
+modulo three. Reduction by $U^3-3$ gives the product coordinates
+\[
+ (3A_0-2b_0,\ A_1+2b_4,\ A_2).
+\]
+Delete $[X_0]$. Now $(1,1)$ and $(u,u^2)$ as pairs of field elements
+give exactly the same measurement vector $(1,1,1,0)$. Their products
+are $1$ and $3$. Subtract row $(0,0)$ from row $(1,2)$ in the
+test \eqref{eq:separator}. The resulting separator satisfies
+$v^\tr M=0$ and $v^\tr T=(2,0,0)$.
+
+\subsection*{Counting all supports in this example}
+
+There are $(7^3-1)/6=57$ projective points. Three are fixed and
+the other $54$ split into $18$ full orbits. The $18\cdot2^3=144$
+admissible sets use one such orbit and a subset of the three axes.
+An orbit with a zero coordinate cannot work, even with all axes.
+The remaining $36$ normalized forms $(1,b,c)$ with $bc\ne0$ give
+$12$ full orbits. All off-diagonal pairs are covered by the full
+orbit if its amplitudes are $3e_0/(bc)$, $e_1/b$, $e_2/c$.
+These amplitudes are forced. Comparing each diagonal to its target
+gives the following conditions.
+\[
+ \begin{array}{c@{\qquad}ccc}
+ \toprule
+ \text{Omitted point} &[X_0]&[X_1]&[X_2]\\
+ \midrule
+ \text{Required equality}&bc=3&b^2=c&c^2=3b\\
+ \bottomrule
+ \end{array}
+\]
+Every present axis corrects its own diagonal independently.
+Each equality holds for six pairs $(b,c)$, or two orbits.
+No two equalities hold at once, since that would imply $b^3=3$.
+This gives six feasible sets with two axes and twelve with three.
+The complete count is
+\[
+ \begin{array}{lrrrr}
+ \toprule
+ \text{Number of selected axes}&0&1&2&3\\
+ \midrule
+ \text{Feasible}&0&0&6&12\\
+ \text{Infeasible}&18&54&48&6\\
+ \bottomrule
+ \end{array}
+\]
+A labelled deletion consists of a set and a specified axis present
+in it. There are $18\cdot3\cdot 2^2=216$ such choices. Of the
+$6\cdot2+12\cdot3=48$ deletions from feasible sets, six stay feasible
+and $42$ fail. For any fixed axis there are twelve deletions from
+feasible three-axis sets and four from feasible two-axis sets.
+Only two of these sixteen preserve feasibility. Thus each axis
+accounts for fourteen losses. All $168$ deletions from infeasible
+sets stay infeasible.
+
+\section{Reproducibility and scope}\label{sec:checks}
+
+The accompanying code uses exact arithmetic. Running
+\texttt{python3 -B reproduce.py} checks three groups of examples.
+
+\begin{itemize}
+\item \texttt{degree} constructs supports and solves for weights over
+$(q,n)=(3,2),(4,3),(7,6)$. It checks \eqref{eq:criterion} on all
+$64$ and $10\,000$ normalized tuples without zeros for $(5,4)$ and
+$(11,5)$, respectively.
+\item \texttt{sextic} recomputes the twelve entries of the square test
+over $\F_7$ and evaluates \eqref{eq:weights}, with the extra fixed
+point when needed, over $\F_7$, $\F_{13}$ and $\F_{25}$. For each
+field it compares all $6^3$ structure coefficients.
+\item \texttt{cubic} supplies weights or a separator for every one of
+the $144$ supports and checks all $216$ labelled deletions. Each of
+the $42$ losses has a witness involving only two rows of $M$.
+\end{itemize}
+
+The examples are finite checks. The general conclusions rely on the
+arguments in Sections~\ref{sec:period} and~\ref{sec:sextic}.
+The code, witness format and verification record accompany this
+article at \href{https://github.com/tkmt-lab/one-full-orbit-multiplication}
+{\texttt{tkmt-lab/one-full-orbit-multiplication}}.
+
+\paragraph{Authorship and review.}
+AI systems assisted with mathematical derivations, software, checks,
+literature searches and writing. The accompanying verification record
+distinguishes the separate computational and reading tasks. This
+article has no claim of formal certification, human peer review or
+exhaustive priority search. The author takes responsibility for the
+claims, attribution and release.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{ballet}
+S.~Ballet, J.~Chaumine, J.~Pieltant, M.~Rambaud,
+H.~Randriambololona and R.~Rolland.
+On the tensor rank of multiplication in finite extensions of finite
+fields and related issues in algebraic geometry.
+\emph{Russian Mathematical Surveys} \textbf{76}(1) (2021), 29--89.
+\DOI{10.1070/RM9928}. Numbering follows \arx{1906.07456v2}.
+
+\bibitem{cz}
+G.~Cotardo and F.~Zullo.
+Symmetric tensor decompositions over finite fields.
+\arx{2605.12295v1} (2026).
+
+\bibitem{ce}
+J.-M.~Couveignes and T.~Ezome.
+The equivariant complexity of multiplication in finite field extensions.
+\emph{Journal of Algebra} \textbf{622} (2023), 694--720.
+\DOI{10.1016/j.jalgebra.2023.01.022}.
+Numbering follows \arx{2110.13763v2}.
+
+\bibitem{qh}
+H.~Randriambololona.
+The quadratic hull of a code and the geometric view on multiplication
+algorithms. \emph{Contemporary Mathematics} \textbf{770} (2021), 267--296.
+\DOI{10.1090/conm/770/15440}. Numbering follows \arx{1912.06627v3}.
+
+\bibitem{rr}
+H.~Randriambololona and \'{E}.~Rousseau.
+Trisymmetric multiplication formulae in finite fields.
+In \emph{Arithmetic of Finite Fields}, WAIFI 2020, Lecture Notes in
+Computer Science \textbf{12542} (2021), 92--111.
+\DOI{10.1007/978-3-030-68869-1_5}.
+Numbering follows the
+\href{https://perso.telecom-paristech.fr/randriam/maths/tri-sym.pdf}
+{authors' version}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,22 @@
+{
+  "title": "Finite field multiplication with one full Frobenius orbit",
+  "upload_type": "publication",
+  "publication_type": "article",
+  "publication_date": "2026-12-14",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Takimoto, Tatsuhiko",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "Let q be a prime power and let n be at least 2 and divide q-1. To multiply two elements of the degree n extension of the field with q elements, use products f(x) f(y) of the same base-field linear form on both inputs. Require the set of projective forms to be closed under Frobenius with exactly one orbit of length n. Shorter orbits may be chosen freely. With arbitrary linear decoding, such a formula exists exactly in degrees 2, 3 and 6. The minimum number of distinct projective points in degree six is 14 for q = 7 and 13 for q > 7 under these hypotheses. A cubic example over the field with seven elements exhibits loss of feasibility on deletion of a fixed point. The article gives prose proofs and the accompanying code checks finite witnesses. The results concern this orbit constraint. The unrestricted rank and nonsplit cases are outside the claims. AI systems assisted with derivations, checks and writing. The article and generated data are licensed under CC BY 4.0, the software and CI under Apache-2.0.",
+  "license": "cc-by-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/tkmt-lab/one-full-orbit-multiplication",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
